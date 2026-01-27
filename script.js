@@ -37,8 +37,18 @@
        
       if (humanScore === 5) {
           document.getElementById('result').textContent = "🎉You win the game!";
+          document.getElementById('rock').disabled = true;
+          document.getElementById('paper').disabled = true;
+          document.getElementById('scissors').disabled = true;
+          setTimeout(resetGame, 3000);
+
       } else if (computerScore === 5) {
         document.getElementById('result').textContent = "😢Computer wins the game!";
+        document.getElementById('rock').disabled = true;
+        document.getElementById('paper').disabled = true;
+        document.getElementById('scissors').disabled = true;
+    
+        setTimeout(resetGame, 3000);
       }
       
       }
@@ -62,7 +72,18 @@
         playRound('scissors', getComputerChoice());
     });
 });
-       
+       function resetGame() {
+    humanScore = 0;
+    computerScore = 0;
+    document.getElementById('score').textContent = "Score: Human 0 - Computer 0";
+    document.getElementById('result').textContent = "Nouvelle partie !";
+    
+    // Réactive boutons
+    document.getElementById('rock').disabled = false;
+    document.getElementById('paper').disabled = false;
+    document.getElementById('scissors').disabled = false;
+}
+
       // console.log(getHumanChoice()); //ici j'appelle une fonction donc ()
      //  console.log(humanScore); //ici c'est une variable donc pas (), juste les valeurs
       // console.log(computerScore);
